@@ -1,0 +1,15 @@
+
+> mcp-ch25-claims-access-policy-engine@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-hMOCw5
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 132ms
+ ✓ src/learning.test.tsx (10 tests) 289ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  17:15:07
+   Duration  1.22s (environment 39%, tests 21%, transform 17%, setup 13%, import 9%)
+

@@ -1,0 +1,171 @@
+{
+  "chapter": 25,
+  "title": "Claims Access Policy Engine",
+  "concept": "Identity, Authentication, Authorization and Policy Enforcement",
+  "domain": "Insurance Compliance",
+  "policy": "Define deny-by-default policy, separation of duties, policy tests and decision explainability.",
+  "entities": [
+    "Subject",
+    "resource",
+    "action",
+    "context",
+    "policy",
+    "decision"
+  ],
+  "capabilities": [
+    {
+      "name": "policy_evaluation",
+      "description": "Policy evaluation",
+      "server": "primary"
+    },
+    {
+      "name": "entitlement_simulation",
+      "description": "entitlement simulation",
+      "server": "primary"
+    },
+    {
+      "name": "access_decision_audit",
+      "description": "access decision audit",
+      "server": "primary"
+    },
+    {
+      "name": "exception_request",
+      "description": "exception request",
+      "server": "primary"
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": false,
+  "workflow": "policy_engine-review",
+  "records": [
+    {
+      "id": "c7c20117-24c0-4b1e-af34-eaca80f50a78",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Subject / synthetic alpha",
+      "kind": "Subject",
+      "data": {
+        "resource": "Synthetic claim evidence",
+        "allowed_actions": [
+          "read"
+        ],
+        "classification": "restricted"
+      }
+    },
+    {
+      "id": "6f1aa28a-67e8-4bd4-8d76-a3f0f35d3319",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Subject / synthetic beta",
+      "kind": "Subject",
+      "data": {
+        "resource": "Synthetic claim evidence",
+        "allowed_actions": [
+          "read"
+        ],
+        "classification": "restricted"
+      }
+    },
+    {
+      "id": "7913565d-fa79-4114-b3c3-f198f99e6acb",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Subject / synthetic alpha",
+      "kind": "Subject",
+      "data": {
+        "resource": "Synthetic claim evidence",
+        "allowed_actions": [
+          "read"
+        ],
+        "classification": "restricted"
+      }
+    },
+    {
+      "id": "fc1f0324-3a69-4c7f-bb6e-1a58881c9441",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Subject / synthetic beta",
+      "kind": "Subject",
+      "data": {
+        "resource": "Synthetic claim evidence",
+        "allowed_actions": [
+          "read"
+        ],
+        "classification": "restricted"
+      }
+    }
+  ],
+  "example_parameters": {
+    "action": "read",
+    "clearance": "restricted"
+  },
+  "denied_parameters": {
+    "action": "export",
+    "clearance": "restricted"
+  },
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "default": "read",
+        "maxLength": 1000,
+        "enum": [
+          "read",
+          "write",
+          "export"
+        ]
+      },
+      "clearance": {
+        "type": "string",
+        "default": "restricted",
+        "maxLength": 1000,
+        "enum": [
+          "public",
+          "restricted"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string"
+      },
+      "allowed_actions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "classification": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "resource",
+      "allowed_actions",
+      "classification"
+    ]
+  },
+  "ui_port": 5198,
+  "api_port": 8025,
+  "accent": "#9d4c32",
+  "personas": [
+    "Claims supervisor",
+    "policy administrator",
+    "compliance reviewer"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}

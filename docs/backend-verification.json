@@ -1,0 +1,16 @@
+{
+  "chapter": 25,
+  "status": "passed",
+  "verification_scope": "reliability-v2",
+  "source": "backend/",
+  "image": "mcp-ch25-companion-backend:local",
+  "source_sha256": "339465adabb4c81c5b8d38cf17b650a90cfa6dd8e5a4877bcdbc46f48059067b",
+  "source_fingerprint_recorded_at": "2026-11-11T04:14:41.669Z",
+  "production_build": "passed",
+  "browser_checks": 19,
+  "verification_source": "verification.json",
+  "verified_at": "2026-11-10T17:16:38.308Z",
+  "verification_base": "python:3.13-slim",
+  "packaged_without_bind_mounts": "passed",
+  "backend_tests": 30
+}
